@@ -17,6 +17,7 @@
 * /psethome 设置公共传送点
 * /pdelhome 删除公共传送点
 * /tpa 传送玩家
+* /xm clock 获取新亭泪菜单
 
 ### All music
 ```
