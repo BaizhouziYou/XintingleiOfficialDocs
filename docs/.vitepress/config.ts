@@ -17,22 +17,19 @@ const sections = [
       { text: '生电服内模组', link: '/info/mods' },
       { text: '生电服内数据包', link: '/info/datapacks' },
       { text: '生电服内称号获取', link: '/gameplay/titles' },
-      { text: '玩家图鉴', link: '/gameplay/altas' },
-      { text: '皮肤站相关', link: '/gameplay/skin' },
-      { text: 'PCL配置教程', link: '/guide/pcl-config' },
-      { text: 'FCL入服教程', link: '/guide/fcl-mobile' },
-      { text: 'Xintinglei客户端安装教程', link: '/guide/xintinglei-client-installation' },
-      { text: 'Xintinglei客户端介绍', link: '/guide/XintingleiClient-ver-Rosa' },
-      { text: '生电服专属附魔玩法', link: '/info/centifolia-enchantments' },
+      { text: '新亭泪专属客户端安装教程', link: '/guide/xintinglei-client-installation' },
+      { text: '新亭泪专属客户端介绍', link: '/guide/XintingleiClient-ver-Rosa' },
       { text: '服务器活动', link: '/info/server-activity' }
     ]
   },
   {
-    text: '群聊相关',
+    text: '服外事项',
     items: [
       { text: '群聊守则', link: '/rules/qq-group-rules' },
       { text: '群头衔获取', link: '/gameplay/qq-titles' },
-      { text: '邀请好友', link: '/guide/invite-friends' }
+      { text: '邀请好友', link: '/guide/invite-friends' },
+      { text: '玩家图鉴', link: '/gameplay/altas' },
+      { text: '皮肤站使用规则', link: '/rules/skin-site-rules' },
     ]
   },
   {

@@ -20,14 +20,14 @@
 * /xm clock 获取新亭泪菜单
 
 ### All music
-```
+
 * /music search *歌名* 点歌
-```
+
 如果您想获得更多帮助以修改显示配置可以
-```
- /music help 查看帮助
-```
-### Carpet
+
+* /music help 查看帮助
+
+### Carpet相关
 
 支持的carpet扩展：
 * Carpet TIS Addition
