@@ -27,22 +27,22 @@
 - 输入账户与密码登录皮肤站账号
 
 **基岩版：**  
-下载可前往[基岩版下载站](https://mc.minebbs.cn/)  
+下载可前往[基岩版下载站](https://mc.minebbs.com/)  
 需使用以下版本中的任意基岩版登录  
 ```  
 1.26.30 ～ 1.26.34  
 1.26.40 ～ 1.26.45
 1.26.50 ～ 1.26.52(1.26.52.3)  
 ```
-如果你没有直接使用Microsoft账号绑定基岩版，在你首次加入服务器的时候会提供一个8位数的绑定验证码，你需要使用它在[基岩版皮肤站绑定](https://skin.xintinglei.cn/user/bedrock-link) 完成绑定
+如果你没有直接使用Microsoft账号绑定基岩版，在你首次加入服务器的时候会提供一个8位数的绑定验证码，你需要使用它在[基岩版皮肤站绑定](https://skin.xintinglei.cn/user/bedrock-link)完成绑定
 
 ### 四.游玩子服 
 **JAVA版：**  
 
 在群文件中下载你想游玩的子服的整合包并拖入启动器  
-详细的生电整合包介绍请看[这里](/guide/xintinglei-client-installation)   
+详细的生电整合包介绍请看[这里](/guide/client/installation)   
 
-1\. 对于PCL玩家，推荐使用[Xintinglei客户端rosa特调](https://docs.xintinglei.cn/guide/XintingleiClient-ver-Rosa.html)游玩生电服  
+1\. 对于PCL玩家，推荐使用[Xintinglei客户端Rosa特调版](/guide/client/rosa)游玩生电服  
 - 您可以获得及时的服务器模组更新、外部模组下载与最新公告  
 
 - 省去配置皮肤站的步骤

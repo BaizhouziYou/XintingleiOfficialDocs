@@ -1,63 +1,128 @@
-import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { createMarkdownRenderer, defineConfig, type MarkdownEnv } from 'vitepress'
 import { buildFooter } from './build-info.mjs'
+import { legacyLinks, writeRedirects } from './redirects'
 
 const sections = [
   {
-    text: '组织介绍',
-    link: '/',
-    items: [{ text: '组织介绍', link: '/' }]
-  },
-  {
-    text: '服内事项',
-    items: [
-      { text: '服务器相关', link: '/info/server-info' },
-      { text: '游玩规则', link: '/rules/play-rules' },
-      { text: '入服步骤', link: '/guide/join-steps' },
-      { text: '服内指令', link: '/info/commands' },
-      { text: '生电服内模组', link: '/info/mods' },
-      { text: '生电服内数据包', link: '/info/datapacks' },
-      { text: '生电服内称号获取', link: '/gameplay/titles' },
-      { text: '新亭泪专属客户端安装教程', link: '/guide/xintinglei-client-installation' },
-      { text: '新亭泪专属客户端介绍', link: '/guide/XintingleiClient-ver-Rosa' },
-      { text: '服务器活动', link: '/info/server-activity' }
+    text: '入服指南',
+    activeMatch: '^/guide/',
+    groups: [
+      {
+        text: '入服前',
+        collapsed: false,
+        items: [
+          { text: '入服步骤', link: '/guide/start/join-steps', featured: true },
+          { text: '游玩规则', link: '/guide/start/play-rules', featured: true },
+          { text: '皮肤站使用规则', link: '/guide/start/skin-site-rules' },
+          { text: '邀请好友', link: '/guide/start/invite-friends' }
+        ]
+      },
+      {
+        text: '客户端与启动器',
+        items: [
+          { text: '整合包选择与安装', link: '/guide/client/installation', featured: true },
+          { text: 'Rosa 客户端介绍', link: '/guide/client/rosa', featured: true }
+        ]
+      }
     ]
   },
   {
-    text: '服外事项',
-    items: [
-      { text: '群聊守则', link: '/rules/qq-group-rules' },
-      { text: '群头衔获取', link: '/gameplay/qq-titles' },
-      { text: '邀请好友', link: '/guide/invite-friends' },
-      { text: '玩家图鉴', link: '/gameplay/altas' },
-      { text: '皮肤站使用规则', link: '/rules/skin-site-rules' },
+    text: '服务器',
+    activeMatch: '^/server/',
+    groups: [
+      {
+        text: '服务器资料',
+        items: [
+          { text: '子服一览', link: '/server/overview/server-info', featured: true },
+          { text: '指令与飞行', link: '/server/overview/commands', featured: true }
+        ]
+      },
+      {
+        text: '生电服玩法',
+        items: [
+          { text: '模组与专属附魔', link: '/server/sd/mods', featured: true },
+          { text: '数据包与合成配方', link: '/server/sd/datapacks' },
+          { text: '服内称号', link: '/server/sd/titles' }
+        ]
+      }
     ]
   },
   {
-    text: '其他内容',
-    items: [
-      { text: '管理人员', link: '/about/managers' },
-      { text: '赞助相关', link: '/others/donate' }
+    text: '社区',
+    activeMatch: '^/community/',
+    groups: [
+      {
+        text: 'QQ 群',
+        items: [
+          { text: '群聊守则', link: '/community/qq/group-rules', featured: true },
+          { text: 'QQ 群头衔', link: '/community/qq/titles' }
+        ]
+      },
+      {
+        text: '活动与交流',
+        items: [
+          { text: '服务器活动', link: '/community/events/server-activity', featured: true },
+          { text: '玩家图鉴', link: '/community/events/atlas', featured: true },
+          { text: '社区问答', link: '/community/events/qa' }
+        ]
+      }
     ]
   },
   {
-    text: '杂项',
-    items: [
-      { text: '一些Q&A', link: '/guide/qa' },
-      { text: '神人史', link: '/about/legends' },
-      { text: '组织简史', link: '/about/history' },
-      { text: '图片风采', link: '/about/gallery' }
-    ]
-  },
-  {
-    text: '鸣谢',
-    items: [
-      { text: '特别鸣谢', link: '/about/thanks' },
-      { text: '赞助鸣谢', link: '/about/sponsors' }
+    text: '关于新亭泪',
+    activeMatch: '^/(about/|$)',
+    groups: [
+      {
+        text: '组织与历史',
+        items: [
+          { text: '组织介绍', link: '/', featured: true },
+          { text: '管理人员', link: '/about/organization/managers', featured: true },
+          { text: '组织简史', link: '/about/organization/history' },
+          { text: '图片风采', link: '/about/organization/gallery' },
+          { text: '神人史', link: '/about/organization/legends' }
+        ]
+      },
+      {
+        text: '赞助与致谢',
+        items: [
+          { text: '赞助说明', link: '/about/support/donate', featured: true },
+          { text: '赞助鸣谢', link: '/about/support/sponsors' },
+          { text: '特别鸣谢', link: '/about/support/thanks' }
+        ]
+      }
     ]
   }
 ]
 
+// Use VitePress's own heading IDs so a page can be expanded before visiting it.
+const docsRoot = new URL('../', import.meta.url)
+const markdown = { headers: { level: [1, 2, 3, 4, 5, 6] } }
+const renderer = await createMarkdownRenderer(fileURLToPath(docsRoot), {
+  ...markdown,
+  highlight: () => ''
+})
+
+function readHeadings(link: string) {
+  const relativePath = link === '/' ? 'index.md' : link.slice(1) + '.md'
+  const path = fileURLToPath(new URL(relativePath, docsRoot))
+  const env: MarkdownEnv = { path, relativePath, cleanUrls: 'disabled' }
+  renderer.render(readFileSync(path, 'utf8'), env)
+  return env.headers ?? []
+}
+
 export default defineConfig({
+  markdown,
+  vite: {
+    plugins: [legacyLinks],
+    resolve: {
+      alias: {
+        './VPSidebarGroup.vue': fileURLToPath(new URL('./theme/SidebarGroup.vue', import.meta.url))
+      }
+    }
+  },
+  buildEnd: writeRedirects,
   appearance: false,
   titleTemplate: false,
   title: '新亭泪',
@@ -94,11 +159,16 @@ export default defineConfig({
     ],
     nav: [
       { text: '官网', link: 'https://xintinglei.cn' },
-      ...sections.map(({ text, link, items }) => ({ text, link, items }))
+      ...sections.map(({ text, activeMatch, groups }) => ({
+        text,
+        activeMatch,
+        items: groups.flatMap(group => group.items).filter(item => item.featured)
+      }))
     ],
-    sidebar: sections.map((section) => ({
-      ...section,
-      collapsed: true,
+    sidebar: sections.flatMap(section => section.groups).map(group => ({
+      text: group.text,
+      items: group.items.map(({ text, link }) => ({ text, link, headings: readHeadings(link) })),
+      collapsed: group.collapsed ?? true,
       collapsible: true
     }))
   }

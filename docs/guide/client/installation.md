@@ -63,7 +63,7 @@ PCL 会默认选中 `XinTingLeiClient-Rosa-V1.1.2`。如启动器要求选择 Ja
 
 ## 5. 登录皮肤站账号
 
-进入 PCL 后，以新亭泪皮肤站账号登录。注册、邀请码和认证方式请参考[入服步骤](/guide/join-steps)。
+进入 PCL 后，以新亭泪皮肤站账号登录。注册、邀请码和认证方式请参考[入服步骤](/guide/start/join-steps)。
 
 注册皮肤站时，游戏 ID 请与自己实际使用的游戏 ID 保持一致。
 
@@ -71,7 +71,7 @@ PCL 会默认选中 `XinTingLeiClient-Rosa-V1.1.2`。如启动器要求选择 Ja
 
 选择客户端版本并点击启动。首次加载 Mod、资源包与配置时可能较慢，请耐心等待。
 
-客户端已带有服务器相关的基础配置；进入游戏后，按[入服步骤](/guide/join-steps)完成绑定与选服即可。
+客户端已带有服务器相关的基础配置；进入游戏后，按[入服步骤](/guide/start/join-steps)完成绑定与选服即可。
 
 # Sempervirens迁移MC个人预设相关教程
 

@@ -1,4 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
+import Layout from './Layout.vue'
 import './custom.css'
 import { inBrowser } from 'vitepress'
 
@@ -12,6 +13,7 @@ const MOTION_TARGETS = [
 
 export default {
   ...DefaultTheme,
+  Layout,
   enhanceApp() {
     if (!inBrowser) return
 
@@ -24,6 +26,7 @@ export default {
     let mouseX = 0
     let mouseY = 0
     let revealObserver: IntersectionObserver | undefined
+    let currentContent: Element | null = null
 
     const refreshPanels = () => {
       panels = supportsHover
@@ -74,16 +77,15 @@ export default {
       refreshPanels()
 
       const article = document.querySelector<HTMLElement>('.vp-doc')
-      if (!article) return
+      if (!article || article.firstElementChild === currentContent) return
+      currentContent = article.firstElementChild
 
       root.classList.add('xtl-motion-ready')
       setRevealOrder(article)
       observeReadingDetails(article)
 
-      if (reduceMotion) return
-
       article.classList.remove('xtl-route-enter')
-      void article.offsetWidth
+      if (reduceMotion || location.hash) return
       article.classList.add('xtl-route-enter')
     }
 
@@ -129,8 +131,6 @@ export default {
       }
 
       window.addEventListener('resize', refreshPanels, { passive: true })
-      window.addEventListener('popstate', scheduleRouteMotion)
-      window.addEventListener('hashchange', scheduleRouteMotion)
 
       const observer = new MutationObserver((records) => {
         animateMobileMenu()

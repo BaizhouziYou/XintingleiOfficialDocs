@@ -34,6 +34,10 @@ html:not(.dark) {
   --vp-c-divider-light: rgba(255, 255, 255, 0.12);
 }
 
+.VPDoc .vp-doc hr {
+  border-top: 1px solid #707986;
+}
+
 .vp-doc table th {
   background-color: var(--vp-c-bg-elv);
   color: var(--vp-c-text-1);
@@ -61,6 +65,37 @@ html:not(.dark) {
 .VPSidebar {
   background: transparent !important;
   border-right: 1px solid var(--vp-c-border);
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 960px) {
+  .Layout .VPSidebar {
+    top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height-desktop));
+    bottom: var(--visible-footer, 0px);
+    padding-top: 0;
+    padding-bottom: 24px;
+    scroll-padding-block: 16px;
+  }
+
+  .VPSidebar .nav > .group + .group {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .VPDoc.has-sidebar .content {
+    padding-bottom: 32px;
+  }
+
+  /* Let short pages end after the pager, even with the right outline enabled. */
+  .VPDoc.has-sidebar .aside-container {
+    height: auto;
+    max-height: 100vh;
+  }
+
+  .VPDoc.has-sidebar .aside-content {
+    min-height: 0;
+  }
 }
 
 .VPSidebarGroup .title-text,
@@ -71,6 +106,11 @@ html:not(.dark) {
 }
 
 .VPSidebarGroup .title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
   padding: 6px 12px;
   margin-top: 4px;
   margin-bottom: 4px;
@@ -88,6 +128,10 @@ html:not(.dark) {
 }
 
 .VPSidebarGroup .items {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  transition: opacity 200ms ease;
   margin-left: 12px !important;
   border-left: 1px dashed rgba(255, 255, 255, 0.15) !important;
   padding-left: 12px !important;
@@ -98,7 +142,9 @@ html:not(.dark) {
 .VPSidebarGroup .items .VPLink.link {
   display: flex !important;
   align-items: center !important;
-  width: max-content !important;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 4px 12px !important;
   margin: 1px 0 !important;
   border-radius: 6px !important;
@@ -111,6 +157,75 @@ html:not(.dark) {
   color: #94a3b8 !important;
   transition: color 0.3s ease, transform 0.3s ease !important;
   display: inline-block !important;
+}
+
+.sidebar-row {
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.sidebar-row[aria-expanded]::after {
+  content: '';
+  flex: none;
+  pointer-events: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 240ms var(--xtl-motion-soft);
+}
+
+.sidebar-row[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+
+.sidebar-row:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+}
+
+.chapter-fold {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  opacity: 0;
+  transition: grid-template-rows 280ms var(--xtl-motion-soft), opacity 180ms ease;
+}
+
+.chapter-fold.expanded {
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 1;
+}
+
+.chapter-list {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  margin-left: 10px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.VPSidebarGroup .items .chapter .VPLink.link {
+  padding: 4px 12px 4px 10px !important;
+}
+
+.VPSidebarGroup .items .chapter .VPLink.link .link-text {
+  font-size: 13px !important;
+  line-height: 1.55;
+}
+
+.VPSidebarGroup .items .VPLink.link.active .link-text {
+  color: #38bdf8 !important;
+}
+
+.VPSidebarGroup .items .chapter .VPLink.link.active::before {
+  left: 0;
+}
+
+.vp-doc :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 90px;
 }
 
 .VPSidebarGroup .items .VPLink.link:hover {
@@ -190,7 +305,6 @@ a.VPLink.link.active .link-text,
   display: none !important;
 }
 
-.VPSidebarGroup .items,
 .VPNavScreenMenuGroup > .items {
   max-height: 800px;
   opacity: 1;
@@ -199,7 +313,6 @@ a.VPLink.link.active .link-text,
   transform-origin: top;
 }
 
-.VPSidebarGroup.collapsed .items,
 .VPNavScreenMenuGroup.collapsed > .items {
   max-height: 0 !important;
   opacity: 0 !important;
@@ -538,20 +651,18 @@ a.VPLink.link.active .link-text,
 .vp-doc > [data-motion-order='8'] { --motion-order: 8; }
 
 html.xtl-motion-ready .vp-doc.xtl-route-enter > .xtl-page-reveal {
-  animation: xtlPageEnter 620ms var(--xtl-motion-enter) both;
+  animation: xtlPageEnter 300ms var(--xtl-motion-soft) both;
   animation-delay: var(--xtl-motion-delay);
 }
 
 @keyframes xtlPageEnter {
   from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(3px);
+    opacity: 0.72;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -696,73 +807,21 @@ html.xtl-motion-ready .xtl-scroll-reveal.xtl-scroll-in {
   .VPNavScreenMenuGroup.open > .items > *:nth-child(7) { transition-delay: 270ms; }
 }
 
-/* Keep the sidebar's indent while it closes; removing it early caused the visible sideways jump. */
-.VPSidebarGroup .items {
-  will-change: max-height, opacity;
-  transition: max-height 360ms var(--xtl-motion-soft), opacity 220ms ease, margin-bottom 360ms var(--xtl-motion-soft) !important;
-}
-
-.VPSidebarGroup.collapsed .items {
-  margin-left: 12px !important;
-  padding-left: 12px !important;
-  border-left: 1px dashed rgba(255, 255, 255, 0.15) !important;
-}
-
-/* A grid track uses the actual content height, so long sections never finish in two stages. */
+/* Animate both groups on the same timeline, using their natural heights. */
 .VPSidebarGroup {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
-  transition: grid-template-rows 420ms var(--xtl-motion-soft);
+  transition: grid-template-rows 300ms var(--xtl-motion-soft);
 }
 
 .VPSidebarGroup.collapsed {
   grid-template-rows: auto minmax(0, 0fr);
 }
 
-.VPSidebarGroup .items {
-  min-height: 0;
-  max-height: none !important;
-  margin: 0 0 0 12px !important;
-  padding: 0 0 0 12px !important;
-  border: 0 !important;
-  border-left: 1px dashed rgba(255, 255, 255, 0.15) !important;
-}
-
 .VPSidebarGroup.collapsed .items {
-  max-height: none !important;
-  margin: 0 0 0 12px !important;
-  padding: 0 0 0 12px !important;
-  border: 0 !important;
-  border-left: 1px dashed rgba(255, 255, 255, 0.15) !important;
-}
-
-.VPSidebarGroup .items > .VPLink.link {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 250ms ease, transform 360ms var(--xtl-motion-soft), background-color 180ms ease !important;
-}
-
-.VPSidebarGroup.collapsed .items > .VPLink.link {
   opacity: 0;
-  transform: translateY(-7px);
 }
-
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(1) { transition-delay: 20ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(2) { transition-delay: 46ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(3) { transition-delay: 72ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(4) { transition-delay: 98ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(5) { transition-delay: 124ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(6) { transition-delay: 150ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(7) { transition-delay: 176ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(8) { transition-delay: 202ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(9) { transition-delay: 228ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(10) { transition-delay: 254ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(11) { transition-delay: 280ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(12) { transition-delay: 306ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(13) { transition-delay: 332ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(14) { transition-delay: 358ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(15) { transition-delay: 384ms; }
-.VPSidebarGroup:not(.collapsed) .items > .VPLink.link:nth-child(16) { transition-delay: 410ms; }
 
 .VPSidebarGroup .items .VPLink.link:hover .link-text {
   transform: none !important;

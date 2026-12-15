@@ -26,7 +26,7 @@ Xintinglei客户端是面向新亭泪生电服玩家整理的 Windows 整合包�
 - Centifolia客户端组件，用于显示服务器的专属附魔、动画、HUD、粒子与音效；
 - 全方位汉化与新亭泪特调菜单彩蛋文本
 
-部分不随包分发的组件会由 PCL 主页提供一键下载与校验。首次使用时，请按[安装教程](/guide/xintinglei-client-installation)完成这一步。
+部分不随包分发的组件会由 PCL 主页提供一键下载与校验。首次使用时，请按[安装教程](/guide/client/installation)完成这一步。
 
 ## 使用建议
 
@@ -34,5 +34,5 @@ Xintinglei客户端是面向新亭泪生电服玩家整理的 Windows 整合包�
 
 ## 相关页面
 
-- [新亭泪专属客户端安装教程](/guide/xintinglei-client-installation)
-- [入服步骤](/guide/join-steps)
+- [新亭泪专属客户端安装教程](/guide/client/installation)
+- [入服步骤](/guide/start/join-steps)
