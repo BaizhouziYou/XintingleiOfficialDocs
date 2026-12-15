@@ -11,8 +11,8 @@ const sections = [
     groups: [
       {
         text: '入服前',
-        collapsed: false,
         items: [
+          { text: '首页', link: '/' },
           { text: '入服步骤', link: '/guide/start/join-steps', featured: true },
           { text: '游玩规则', link: '/guide/start/play-rules', featured: true },
           { text: '皮肤站使用规则', link: '/guide/start/skin-site-rules' },
@@ -72,12 +72,13 @@ const sections = [
   },
   {
     text: '关于新亭泪',
-    activeMatch: '^/(about/|$)',
+    activeMatch: '^/about/',
+    // Keep the introduction accessible here without repeating / in the reading order.
+    shortcuts: [{ text: '组织介绍', link: '/' }],
     groups: [
       {
         text: '组织与历史',
         items: [
-          { text: '组织介绍', link: '/', featured: true },
           { text: '管理人员', link: '/about/organization/managers', featured: true },
           { text: '组织简史', link: '/about/organization/history' },
           { text: '图片风采', link: '/about/organization/gallery' },
@@ -131,6 +132,7 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' }]
   ],
   themeConfig: {
+    docFooter: { prev: '上一页', next: '下一页' },
     search: { provider: 'local' },
     footer: {
       message: `
@@ -159,16 +161,16 @@ export default defineConfig({
     ],
     nav: [
       { text: '官网', link: 'https://xintinglei.cn' },
-      ...sections.map(({ text, activeMatch, groups }) => ({
+      ...sections.map(({ text, activeMatch, groups, shortcuts = [] }) => ({
         text,
         activeMatch,
-        items: groups.flatMap(group => group.items).filter(item => item.featured)
+        items: [...shortcuts, ...groups.flatMap(group => group.items).filter(item => item.featured)]
       }))
     ],
     sidebar: sections.flatMap(section => section.groups).map(group => ({
       text: group.text,
       items: group.items.map(({ text, link }) => ({ text, link, headings: readHeadings(link) })),
-      collapsed: group.collapsed ?? true,
+      collapsed: true,
       collapsible: true
     }))
   }

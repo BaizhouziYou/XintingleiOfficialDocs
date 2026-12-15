@@ -63,7 +63,7 @@ PCL 会默认选中 `XinTingLeiClient-Rosa-V1.1.2`。如启动器要求选择 Ja
 
 ## 5. 登录皮肤站账号
 
-进入 PCL 后，以新亭泪皮肤站账号登录。注册、邀请码和认证方式请参考[入服步骤](/guide/start/join-steps)。
+进入 PCL 后，以新亭泪皮肤站账号登录。注册和认证方式请参考[入服步骤](/guide/start/join-steps)。
 
 注册皮肤站时，游戏 ID 请与自己实际使用的游戏 ID 保持一致。
 

@@ -15,8 +15,7 @@ const group = ref<HTMLElement>()
 const expanded = computed(() => {
   if (!props.collapsible) return true
   if (openGroup.value !== undefined) return openGroup.value === props.text
-  if (page.value.relativePath === 'index.md') return !props.collapsed
-  const current = '/' + page.value.relativePath.replace(/\.md$/, '')
+  const current = '/' + page.value.relativePath.replace(/(index)?\.md$/, '')
   return props.items.some(item => item.link === current)
 })
 
